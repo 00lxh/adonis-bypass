@@ -2,6 +2,10 @@ if not game:IsLoaded() then game.Loaded:Wait(); end;
 if getgenv().adonis_bypass_loaded then return; end;
 
 local HookService = loadstring(game:HttpGet("https://raw.githubusercontent.com/00lxh/luna_xyz/refs/heads/main/src/utils/HookService.lua"))();
+local setthreadidentity = (setthreadidentity or function(identity: number) end);
+
+local checkcaller = (checkcaller or function() return false end);
+local cloneref = (cloneref or function(instance: any) return instance end);
 
 local adonisDetected, adonisBypassed = false, false;
 local detected_func, kill_func = nil, nil;
